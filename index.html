@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NV-Code | Editores Modales para Termux Android</title>
+    <meta name="description" content="Guía completa sobre Neovim, LazyVim y NvChad para desarrollo en Termux Android. Comandos, instalación y recomendaciones.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation Sticky -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">
+                <span class="logo-icon">&#60;/&#62;</span> NV-Code
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#neovim" class="nav-link">Neovim</a></li>
+                <li><a href="#comparacion" class="nav-link">Comparar</a></li>
+                <li><a href="#recomendaciones" class="nav-link">Recomendaciones</a></li>
+                <li><a href="#plugins" class="nav-link">Plugins</a></li>
+                <li><a href="#termux" class="nav-link">Termux</a></li>
+                <li><a href="#comandos" class="nav-link">Comandos</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">📱 Optimizado para Termux Android</div>
+            <h1 class="hero-title">
+                <span class="gradient-text">Editores Modales</span><br>
+                en tu Bolsillo
+            </h1>
+            <p class="hero-subtitle">
+                Descubre Neovim, LazyVim y NvChad. La potencia de Vim en tu dispositivo Android. 
+                Instalación, configuración y comandos esenciales.
+            </p>
+            <div class="hero-buttons">
+                <a href="#neovim" class="btn btn-primary">Comenzar</a>
+                <a href="#comparacion" class="btn btn-secondary">Comparar Editores</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">3</span>
+                    <span class="stat-label">Editores</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Plugins</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">∞</span>
+                    <span class="stat-label">Posibilidades</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="code-window">
+                <div class="code-header">
+                    <span class="code-dot red"></span>
+                    <span class="code-dot yellow"></span>
+                    <span class="code-dot green"></span>
+                    <span class="code-title">termux ~ nvim</span>
+                </div>
+                <pre class="code-content"><code><span class="code-comment">-- Neovim en Termux</span>
+<span class="code-keyword">:lua</span> vim.opt.expandtab = <span class="code-boolean">true</span>
+<span class="code-keyword">:lua</span> vim.opt.shiftwidth = <span class="code-number">2</span>
+<span class="code-keyword">:lua</span> vim.opt.tabstop = <span class="code-number">2</span>
+
+<span class="code-comment">-- LSP starts here</span>
+<span class="code-function">require</span>(<span class="code-string">"lspconfig"</span>).<span class="code-function">gopls</span>().<span class="code-function">setup</span>({
+  <span class="code-variable">on_attach</span> = on_attach,
+  <span class="code-variable">flags</span> = { <span class="code-variable">debounce_text_changes</span> = <span class="code-number">150</span> }
+})
+
+<span class="code-prompt">:</span><span class="cursor">▋</span></code></pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- Neovim Section -->
+    <section id="neovim" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">&#128187; Editor Base</span>
+                <h2 class="section-title">¿Qué es Neovim?</h2>
+                <p class="section-subtitle">
+                    Neovim es un editor de texto extensible basado en Vim, fork creado en 2014 
+                    con el objetivo de mejorar la extensibilidad y usabilidad.
+                </p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Rápido y Ligero</h3>
+                    <p>Startup time mínimo, consume pocos recursos. Ideal para dispositivos Android.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔌</div>
+                    <h3>Extensible con Lua</h3>
+                    <p>Configuración moderna en Lua. API mejorada y rendimiento optimizado.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>LSP Integrado</h3>
+                    <p>Language Server Protocol nativo. Completado inteligente y diagnóstico.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔧</div>
+                    <h3>Terminal Integrado</h3>
+                    <p>Ejecuta comandos sin salir del editor. Perfecto para desarrollo en Termux.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Compatible con Termux</h3>
+                    <p>Funciona perfectamente en Android mediante Termux. Tu IDE portátil.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3>Comunidad Activa</h3>
+                    <p>Gran ecosistema de plugins y distribuciones. Desarrollo constante.</p>
+                </div>
+            </div>
+
+            <div class="info-box info-warning">
+                <strong>&#9888; Importante:</strong> Neovim requiere configuración inicial. Si quieres algo 
+                listo para usar, considera LazyVim o NvChad como distribuciones pre-configuradas.
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparación Section -->
+    <section id="comparacion" class="section section-dark">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">&#128202; Comparación</span>
+                <h2 class="section-title">Elige tu Distribución</h2>
+                <p class="section-subtitle">
+                    Compara Neovim base con LazyVim y NvChad. Cada uno tiene sus fortalezas.
+                </p>
+            </div>
+
+            <!-- Comparador Visual -->
+            <div class="comparator">
+                <div class="comparator-tabs">
+                    <button class="comp-tab active" data-target="neovim-base">Neovim Base</button>
+                    <button class="comp-tab" data-target="lazyvim">LazyVim</button>
+                    <button class="comp-tab" data-target="nvchad">NvChad</button>
+                </div>
+                
+                <div class="comparator-content">
+                    <div class="comp-panel active" id="neovim-base">
+                        <div class="comp-header">
+                            <h3>Neovim</h3>
+                            <span class="comp-tag">&#127919; Base</span>
+                        </div>
+                        <p class="comp-description">
+                            El editor base. Total libertad de configuración pero requiere tiempo para setup.
+                            Ideal para quienes quieren aprender desde cero.
+                        </p>
+                        <div class="comp-features">
+                            <div class="comp-feature">
+                                <span class="check">&#10003;</span> Control total
+                            </div>
+                            <div class="comp-feature">
+                                <span class="check">&#10003;</span> Sin bloatware
+                            </div>
+                            <div class="comp-feature">
+                                <span class="check">&#10003;</span> Aprendizaje profundo
+                            </div>
+                            <div class="comp-feature negative">
+                                <span class="cross">&#10007;</span> Configuración manual
+                            </div>
+                            <div class="comp-feature negative">
+                                <span class="cross">&#10007;</span> Tiempo de setup
+                            </div>
+                        </div>
+                        <div class="comp-difficulty">
+                            <span>Dificultad:</span>
+                            <div class="difficulty-bar">
+                                <div class="difficulty-fill" style="width: 90%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="comp-panel" id="lazyvim">
+                        <div class="comp-header">
+                            <h3>LazyVim</h3>
+                            <span class="comp-tag">&#128640; Moderno</span>
+                        </div>
+                        <p class="comp-description">
+                            Distribución equilibrada.listo para usar pero altamente personalizable.
+                            Excelente documentación y comunidad activa.
+                        </p>
+                        <div class="comp-features">
+                            <div class="comp-feature">
+                                <span class="check">&#10003;</span> Configuración automática
+                            </div>
+                            <div class="comp-feature">
+                                <span class="check">&#10003;</span> LSP, Treesitter, Telescope
+                            </div>
+                            <div class="comp-feature">
+                                <span class="check">&#10003;</span> Lazy-loading integrado
+                            </div>
+                            <div class="comp-feature">
+                                <span class="check">&#10003;</span> Extensible con spec
+                            </div>
+                            <div class="comp-feature">
+                                <span class="check">&#10003;</span> Actualizaciones fáciles
+                            </div>
+                        </div>
+                        <div class="comp-difficulty">
+                            <span>Dificultad:</span>
+                            <div class="difficulty-bar">
+                                <div class="difficulty-fill" style="width: 35%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="comp-panel" id="nvchad">
+                        <div class="comp-header">
+                            <h3>NvChad</h3>
+                            <span class="comp-tag">&#127912; UI Bonita</span>
+                        </div>
+                        <p class="comp-description">
+                            Enfoque en UI hermosa y velocidad. 68 temas incluidos, configuración 
+                            minimalista con impacto visual máximo.
+                        </p>
+                        <div class="comp-features">
+                            <div class="comp-feature">
+                                <span class="check">&#10003;</span> UI漂亮的 (hermosa)
+                            </div>
+                            <div class="comp-feature">
+                                <span class="check">&#10003;</span> 68 temas incluidos
+                            </div>
+                            <div class="comp-feature">
+                                <span class="check">&#10003;</span> Statusline personalizado
+                            </div>
+                            <div class="comp-feature">
+                                <span class="check">&#10003;</span> ~0.02s startup
+                            </div>
+                            <div class="comp-feature">
+                                <span class="check">&#10003;</span> Facilidad de uso
+                            </div>
+                        </div>
+                        <div class="comp-difficulty">
+                            <span>Dificultad:</span>
+                            <div class="difficulty-bar">
+                                <div class="difficulty-fill" style="width: 25%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabla Comparativa -->
+            <div class="comparison-table-wrapper">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Característica</th>
+                            <th>Neovim</th>
+                            <th>LazyVim</th>
+                            <th>NvChad</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Setup inicial</td>
+                            <td>Manual (horas)</td>
+                            <td>Rápido (minutos)</td>
+                            <td>Muy rápido</td>
+                        </tr>
+                        <tr>
+                            <td>Personalización</td>
+                            <td>Total</td>
+                            <td>Alta</td>
+                            <td>Media-Alta</td>
+                        </tr>
+                        <tr>
+                            <td>Temas incluidos</td>
+                            <td>0</td>
+                            <td>~10</td>
+                            <td>68+</td>
+                        </tr>
+                        <tr>
+                            <td>Velocidad</td>
+                            <td>Muy rápida</td>
+                            <td>Rápida</td>
+                            <td>Ultra rápida</td>
+                        </tr>
+                        <tr>
+                            <td>Curva de aprendizaje</td>
+                            <td>Alta</td>
+                            <td>Media</td>
+                            <td>Baja</td>
+                        </tr>
+                        <tr>
+                            <td>Para principiantes</td>
+                            <td>&#10007;</td>
+                            <td>&#10003;</td>
+                            <td>&#10003;&#10003;</td>
+                        </tr>
+                        <tr>
+                            <td>Para expertos</td>
+                            <td>&#10003;&#10003;</td>
+                            <td>&#10003;&#10003;</td>
+                            <td>&#10003;</td>
+                        </tr>
+                        <tr>
+                            <td>Comunidad</td>
+                            <td>Enorme</td>
+                            <td>Grande</td>
+                            <td>Grande</td>
+                        </tr>
+                        <tr>
+                            <td>Recomendado para Termux</td>
+                            <td>&#9888;</td>
+                            <td>&#10003;</td>
+                            <td>&#10003;&#10003;</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recomendaciones Section -->
+    <section id="recomendaciones" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">&#128161; Guía</span>
+                <h2 class="section-title">¿Cuál Elegir?</h2>
+                <p class="section-subtitle">
+                    Recomendaciones detalladas según tu tipo de desarrollo y experiencia.
+                </p>
+            </div>
+
+            <!-- Selector de Recomendación -->
+            <div class="recommendation-selector">
+                <h3>&#127919; Encuentra tu opción ideal</h3>
+                <div class="selector-options">
+                    <button class="selector-btn active" data-profile="beginner">
+                        <span class="selector-icon">&#128513;</span>
+                        <span>Principiante</span>
+                    </button>
+                    <button class="selector-btn" data-profile="web">
+                        <span class="selector-icon">&#127759;</span>
+                        <span>Desarrollo Web</span>
+                    </button>
+                    <button class="selector-btn" data-profile="backend">
+                        <span class="selector-icon">&#128421;</span>
+                        <span>Backend/Servidor</span>
+                    </button>
+                    <button class="selector-btn" data-profile="mobile">
+                        <span class="selector-icon">&#128241;</span>
+                        <span>Desarrollo Mobile</span>
+                    </button>
+                    <button class="selector-btn" data-profile="systems">
+                        <span class="selector-icon">&#128187;</span>
+                        <span>Sistemas</span>
+                    </button>
+                    <button class="selector-btn" data-profile="data">
+                        <span class="selector-icon">&#128202;</span>
+                        <span>Data Science</span>
+                    </button>
+                </div>
+                
+                <div class="recommendation-result" id="rec-result">
+                    <!-- Contenido dinámico según selección -->
+                </div>
+            </div>
+
+            <!-- Casos de Uso Detallados -->
+            <div class="use-cases">
+                <div class="use-case" data-profile="beginner">
+                    <h4>&#127919; Principiante en Editores Modales</h4>
+                    <div class="use-case-recommendation">
+                        <div class="rec-editor">
+                            <span class="rec-label">Recomendado</span>
+                            <h5>NvChad</h5>
+                            <p>La mejor opción para empezar. UI hermosa, configuración simple, funciona out-of-the-box. Ideal para familiarizarte con Vim sin complicarte.</p>
+                            <div class="rec-pros">
+                                <strong>Pros:</strong> Setup en minutos, 68 temas, muy rápido en Termux
+                            </div>
+                            <div class="rec-cons">
+                                <strong>Contras:</strong> Menos flexible que LazyVim para casos muy específicos
+                            </div>
+                        </div>
+                        <div class="rec-editor alternative">
+                            <span class="rec-label">Alternativa</span>
+                            <h5>LazyVim</h5>
+                            <p>Si después quieres más control, migra a LazyVim. Misma filosofía pero más configurable.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="use-case" data-profile="web" style="display:none">
+                    <h4>&#127919; Desarrollo Web (Frontend/Backend JS)</h4>
+                    <div class="use-case-recommendation">
+                        <div class="rec-editor">
+                            <span class="rec-label">Recomendado</span>
+                            <h5>LazyVim</h5>
+                            <p>Excelente soporte para TypeScript, JavaScript, React, Vue. Integración nativa con LSP para completados inteligentes y diagnóstico en tiempo real.</p>
+                            <div class="rec-pros">
+                                <strong>Pros:</strong> Telescope para búsqueda, LSP completo, Treesitter para syntax highlighting
+                            </div>
+                            <div class="rec-setup">
+                                <strong>Setup recomendado:</strong>
+                                <code>npm install -g typescript typescript-language-server</code>
+                            </div>
+                        </div>
+                        <div class="rec-editor alternative">
+                            <span class="rec-label">Alternativa</span>
+                            <h5>NvChad</h5>
+                            <p>También excelente. Configuración más simple si no necesitas极端 personalización.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="use-case" data-profile="backend" style="display:none">
+                    <h4>&#127919; Backend (Python, Go, Rust, etc.)</h4>
+                    <div class="use-case-recommendation">
+                        <div class="rec-editor">
+                            <span class="rec-label">Recomendado</span>
+                            <h5>LazyVim</h5>
+                            <p>Soporte excellent para LSP de múltiples lenguajes. Telescope + LSP + debugging integrado. Perfecto para APIs y servicios.</p>
+                            <div class="rec-pros">
+                                <strong>Pros:</strong> Mason para instalar servidores de lenguaje fácilmente, diagnóstico preciso
+                            </div>
+                            <div class="rec-setup">
+                                <strong>Comandos útiles en Termux:</strong>
+                                <code>:Mason</code> - Instalar LSP servers
+                            </div>
+                        </div>
+                        <div class="rec-editor alternative">
+                            <span class="rec-label">Para Go</span>
+                            <h5>LazyVim + gopls</h5>
+                            <p>gopls proporciona autocompletado, go to definition, refactoring. Instala con <code>go install golang.org/x/tools/gopls@latest</code></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="use-case" data-profile="mobile" style="display:none">
+                    <h4>&#127919; Desarrollo Mobile (Flutter, React Native)</h4>
+                    <div class="use-case-recommendation">
+                        <div class="rec-editor">
+                            <span class="rec-label">Recomendado</span>
+                            <h5>NvChad</h5>
+                            <p>Rápido y ligero, importante en dispositivos Android. Funciona bien para Dart (Flutter) y JavaScript/TypeScript (React Native).</p>
+                            <div class="rec-pros">
+                                <strong>Pros:</strong> Velocidad extrema, UI limpia, perfecto para editar en movimiento
+                            </div>
+                            <div class="rec-setup">
+                                <strong>Nota:</strong> El debug real se hace en PC, pero puedes editar código eficientemente en Termux
+                            </div>
+                        </div>
+                        <div class="rec-editor alternative">
+                            <span class="rec-label">Complemento</span>
+                            <h5>Termux:API</h5>
+                            <p>Usa Termux:API para notificaciones, cámara, etc. desde tus scripts.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="use-case" data-profile="systems" style="display:none">
+                    <h4>&#127919; Programación de Sistemas (C, C++, Rust)</h4>
+                    <div class="use-case-recommendation">
+                        <div class="rec-editor">
+                            <span class="rec-label">Recomendado</span>
+                            <h5>Neovim Base o LazyVim</h5>
+                            <p>Para C/C++ necesitas clangd, para Rust rust-analyzer. Requiere más configuración pero el control total vale la pena.</p>
+                            <div class="rec-pros">
+                                <strong>Pros:</strong> Control total, tooling profesional
+                            </div>
+                            <div class="rec-setup">
+                                <strong>Requisitos:</strong>
+                                <code>pkg install clang</code> (para compilar treesitter)
+                            </div>
+                        </div>
+                        <div class="rec-editor alternative">
+                            <span class="rec-label">Para Termux</span>
+                            <h5>Consideraciones</h5>
+                            <p>En Termux, clang puede tener limitaciones. Para proyectos grandes, considera usar un servidor remoto.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="use-case" data-profile="data" style="display:none">
+                    <h4>&#127919; Data Science (Python, R, Julia)</h4>
+                    <div class="use-case-recommendation">
+                        <div class="rec-editor">
+                            <span class="rec-label">Recomendado</span>
+                            <h5>LazyVim</h5>
+                            <p>Excelente para Python con pylsp. Jupyter notebooks se pueden editar como archivos .py con syntax highlighting.</p>
+                            <div class="rec-pros">
+                                <strong>Pros:</strong> Soporte LSP completo, virtual environments integrados
+                            </div>
+                            <div class="rec-setup">
+                                <strong>Setup:</strong>
+                                <code>pip install python-lsp-server</code>
+                            </div>
+                        </div>
+                        <div class="rec-editor alternative">
+                            <span class="rec-label">Tip</span>
+                            <h5>Plugins recomendados</h5>
+                            <p>virtualenvwrapper, jedi-vim, ourobouros.nvim para trabajo con notebooks</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plugins Section -->
+    <section id="plugins" class="section section-dark">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">&#128230; Plugins</span>
+                <h2 class="section-title">Plugins Recomendados</h2>
+                <p class="section-subtitle">
+                    Extensiones esenciales para mejorar tu experiencia. Ya incluidos en LazyVim/NvChad o instalables manualmente.
+                </p>
+            </div>
+
+            <div class="plugins-grid">
+                <div class="plugin-category">
+                    <h3>&#128268; Navegación</h3>
+                    <div class="plugin-list">
+                        <div class="plugin-item">
+                            <h4>telescope.nvim</h4>
+                            <p>Fuzzy finder. Buscar archivos, texto, comandos. Esencial.</p>
+                            <span class="plugin-keymap">Space + ff / fg / fb</span>
+                        </div>
+                        <div class="plugin-item">
+                            <h4>nvim-tree.lua</h4>
+                            <p>Explorador de archivos sidebar. Visualmente limpio.</p>
+                            <span class="plugin-keymap">Ctrl + n</span>
+                        </div>
+                        <div class="plugin-item">
+                            <h4>harpoon</h4>
+                            <p>Navegación rápida entre archivos marcados.</p>
+                            <span class="plugin-keymap">Space + ha/hn/hu/hx</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plugin-category">
+                    <h3>&#128161; LSP & Completado</h3>
+                    <div class="plugin-list">
+                        <div class="plugin-item">
+                            <h4>nvim-lspconfig</h4>
+                            <p>Configuración de Language Servers. Diagnóstico, goto definition.</p>
+                            <span class="plugin-keymap">gd / gD / K</span>
+                        </div>
+                        <div class="plugin-item">
+                            <h4>nvim-cmp</h4>
+                            <p>Motor de autocompletado. Completion items, snippets.</p>
+                            <span class="plugin-keymap">Tab / Enter</span>
+                        </div>
+                        <div class="plugin-item">
+                            <h4>mason.nvim</h4>
+                            <p>Instalador de LSP, DAP, linters. Universal.</p>
+                            <span class="plugin-keymap">:Mason</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plugin-category">
+                    <h3>&#127912; UI & Temas</h3>
+                    <div class="plugin-list">
+                        <div class="plugin-item">
+                            <h4>base46 (NvChad)</h4>
+                            <p>68 temas compilados. Cambio instantáneo.</p>
+                            <span class="plugin-keymap">:Telescope themes</span>
+                        </div>
+                        <div class="plugin-item">
+                            <h4>tokyonight</h4>
+                            <p>Tema popular. Múltiples variantes (storm, night, day).</p>
+                            <span class="plugin-keymap">:colorscheme tokyonight</span>
+                        </div>
+                        <div class="plugin-item">
+                            <h4>catppuccin</h4>
+                            <p>Tema moderno, suave. Muy popular en la comunidad.</p>
+                            <span class="plugin-keymap">:colorscheme catppuccin</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plugin-category">
+                    <h3>&#128295; Utilidades</h3>
+                    <div class="plugin-list">
+                        <div class="plugin-item">
+                            <h4>which-key.nvim</h4>
+                            <p>Muestra atajos disponibles. Esencial para recordar keymaps.</p>
+                            <span class="plugin-keymap"> automático</span>
+                        </div>
+                        <div class="plugin-item">
+                            <h4>gitsigns.nvim</h4>
+                            <p>Integración Git. Shows changed lines, hunks, blame.</p>
+                            <span class="plugin-keymap">:Gitsigns</span>
+                        </div>
+                        <div class="plugin-item">
+                            <h4>nvim-treesitter</h4>
+                            <p>Syntax highlighting avanzado. Parseo eficiente.</p>
+                            <span class="plugin-keymap">:TSInstall</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box info-tip">
+                <strong>&#128161; Tip:</strong> LazyVim y NvChad incluyen la mayoría de estos plugins por defecto. 
+                Solo necesitas configurarlos según tus necesidades.
+            </div>
+        </div>
+    </section>
+
+    <!-- Termux Section -->
+    <section id="termux" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">&#128241; Termux</span>
+                <h2 class="section-title">Instalación en Termux</h2>
+                <p class="section-subtitle">
+                    Configura tu entorno de desarrollo Neovim en Android paso a paso.
+                </p>
+            </div>
+
+            <div class="termux-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Instalar Termux (desde F-Droid)</h4>
+                        <p>NO uses Google Play Store (versión desactualizada). Descarga desde F-Droid.</p>
+                        <a href="https://f-droid.org/packages/com.termux/" target="_blank" class="link">Descargar F-Droid &#8599;</a>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Actualizar paquetes</h4>
+                        <div class="code-block">
+                            <button class="copy-btn" data-copy="pkg update && pkg upgrade -y">Copiar</button>
+                            <pre><code>pkg update && pkg upgrade -y</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Instalar dependencias</h4>
+                        <div class="code-block">
+                            <button class="copy-btn" data-copy="pkg install -y git curl wget neovim">Copiar</button>
+                            <pre><code>pkg install -y git curl wget neovim</code></pre>
+                        </div>
+                        <p class="step-note">&#128279; Neovim está disponible. Para mejor experiencia, considera build from source para versión más reciente.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Configurar Git</h4>
+                        <div class="code-block">
+                            <button class="copy-btn" data-copy="git config --global user.name &quot;TuNombre&quot; && git config --global user.email &quot;tucorreo@ejemplo.com&quot;">Copiar</button>
+                            <pre><code>git config --global user.name "TuNombre"
+git config --global user.email "tu@email.com"</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h4>Instalar NvChad (Recomendado para Termux)</h4>
+                        <div class="code-block">
+                            <button class="copy-btn" data-copy="git clone https://github.com/NvChad/starter ~/.config/nvim">Copiar</button>
+                            <pre><code>git clone https://github.com/NvChad/starter ~/.config/nvim</code></pre>
+                        </div>
+                        <div class="code-block">
+                            <button class="copy-btn" data-copy="nvim +'hi NormalFloat guibg=#1e222a' +PackerSync">Copiar</button>
+                            <pre><code>nvim +'hi NormalFloat guibg=#1e222a' +PackerSync</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <h4>Instalar LazyVim (Alternativa)</h4>
+                        <div class="code-block">
+                            <button class="copy-btn" data-copy="git clone https://github.com/LazyVim/starter ~/.config/nvim">Copiar</button>
+                            <pre><code>git clone https://github.com/LazyVim/starter ~/.config/nvim</code></pre>
+                        </div>
+                        <div class="code-block">
+                            <button class="copy-btn" data-copy="nvim">Copiar</button>
+                            <pre><code>nvim</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">7</div>
+                    <div class="step-content">
+                        <h4>Configuración XDG (Opcional pero recomendado)</h4>
+                        <div class="code-block">
+                            <button class="copy-btn" data-copy="mkdir -p ~/.config">Copiar</button>
+                            <pre><code>mkdir -p ~/.config</code></pre>
+                        </div>
+                        <div class="code-block">
+                            <button class="copy-btn" data-copy="export XDG_CONFIG_HOME=$HOME/.config">Copiar</button>
+                            <pre><code>export XDG_CONFIG_HOME=$HOME/.config</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box info-warning">
+                <strong>&#9888; Nota importante:</strong> Neovim en Termux puede tener limitaciones. 
+                Considera instalar una versión más reciente de Neovim desde el código fuente (build from source) 
+                para mejor soporte de LuaJIT y características modernas.
+            </div>
+        </div>
+    </section>
+
+    <!-- Comandos Section -->
+    <section id="comandos" class="section section-dark">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">&#9000; Terminal</span>
+                <h2 class="section-title">Comandos Esenciales</h2>
+                <p class="section-subtitle">
+                    Los comandos más utilizados en Neovim con explicación detallada. 
+                    Haz click para copiar.
+                </p>
+            </div>
+
+            <!-- Comandos de Navegación -->
+            <div class="commands-category">
+                <h3>&#128279; Navegación Básica</h3>
+                <div class="commands-grid">
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">h j k l</code>
+                            <button class="copy-btn small" data-copy="h j k l">Copiar</button>
+                        </div>
+                        <p class="command-desc">Mover cursor: izquierda, abajo, arriba, derecha</p>
+                        <span class="command-mode">Modo Normal</span>
+                    </div>
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">w / b</code>
+                            <button class="copy-btn small" data-copy="w / b">Copiar</button>
+                        </div>
+                        <p class="command-desc">Saltar palabra: adelante / atrás</p>
+                        <span class="command-mode">Modo Normal</span>
+                    </div>
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">0 / $</code>
+                            <button class="copy-btn small" data-copy="0 / $">Copiar</button>
+                        </div>
+                        <p class="command-desc">Ir al inicio / final de línea</p>
+                        <span class="command-mode">Modo Normal</span>
+                    </div>
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">gg / G</code>
+                            <button class="copy-btn small" data-copy="gg / G">Copiar</button>
+                        </div>
+                        <p class="command-desc">Ir al inicio / final del archivo</p>
+                        <span class="command-mode">Modo Normal</span>
+                    </div>
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">:123</code>
+                            <button class="copy-btn small" data-copy=":123">Copiar</button>
+                        </div>
+                        <p class="command-desc">Ir a línea 123</p>
+                        <span class="command-mode">Comando</span>
+                    </div>
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">Ctrl + o / i</code>
+                            <button class="copy-btn small" data-copy="Ctrl + o / i">Copiar</button>
+                        </div>
+                        <p class="command-desc">Navegar historial de posiciones: atrás / adelante</p>
+                        <span class="command-mode">Normal</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comandos de Edición -->
+            <div class="commands-category">
+                <h3>&#9998; Edición</h3>
+                <div class="commands-grid">
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">i / a</code>
+                            <button class="copy-btn small" data-copy="i / a">Copiar</button>
+                        </div>
+                        <p class="command-desc">Insertar: antes / después del cursor</p>
+                        <span class="command-mode">Normal → Insert</span>
+                    </div>
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">I / A</code>
+                            <button class="copy-btn small" data-copy="I / A">Copiar</button>
+                        </div>
+                        <p class="command-desc">Insertar: inicio / final de línea</p>
+                        <span class="command-mode">Normal → Insert</span>
+                    </div>
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">o / O</code>
+                            <button class="copy-btn small" data-copy="o / O">Copiar</button>
+                        </div>
+                        <p class="command-desc">Nueva línea: abajo / arriba</p>
+                        <span class="command-mode">Normal → Insert</span>
+                    </div>
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">x / dw</code>
+                            <button class="copy-btn small" data-copy="x / dw">Copiar</button>
+                        </div>
+                        <p class="command-desc">Eliminar: caracter / palabra</p>
+                        <span class="command-mode">Normal</span>
+                    </div>
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">dd</code>
+                            <button class="copy-btn small" data-copy="dd">Copiar</button>
+                        </div>
+                        <p class="command-desc">Eliminar línea completa</p>
+                        <span class="command-mode">Normal</span>
+                    </div>
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">yy / p</code>
+                            <button class="copy-btn small" data-copy="yy / p">Copiar</button>
+                        </div>
+                        <p class="command-desc">Yank (copiar) línea / pegar</p>
+                        <span class="command-mode">Normal</span>
+                    </div>
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">u / Ctrl + r</code>
+                            <button class="copy-btn small" data-copy="u / Ctrl + r">Copiar</button>
+                        </div>
+                        <p class="command-desc">Deshacer / Rehacer</p>
+                        <span class="command-mode">Normal</span>
+                    </div>
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">. (punto)</code>
+                            <button class="copy-btn small" data-copy=".">Copiar</button>
+                        </div>
+                        <p class="command-desc">Repetir último comando</p>
+                        <span class="command-mode">Normal</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comandos de Búsqueda -->
+            <div class="commands-category">
+                <h3>&#128269; Búsqueda</h3>
+                <div class="commands-grid">
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">/palabra</code>
+                            <button class="copy-btn small" data-copy="/palabra">Copiar</button>
+                        </div>
+                        <p class="command-desc">Buscar hacia adelante</p>
+                        <span class="command-mode">Normal</span>
+                    </div>
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">?palabra</code>
+                            <button class="copy-btn small" data-copy="?palabra">Copiar</button>
+                        </div>
+                        <p class="command-desc">Buscar hacia atrás</p>
+                        <span class="command-mode">Normal</span>
+                    </div>
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">n / N</code>
+                            <button class="copy-btn small" data-copy="n / N">Copiar</button>
+                        </div>
+                        <p class="command-desc">Siguiente / Anterior match</p>
+                        <span class="command-mode">Normal</span>
+                    </div>
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">:s/ant/nuevo</code>
+                            <button class="copy-btn small" data-copy=":s/ant/nuevo">Copiar</button>
+                        </div>
+                        <p class="command-desc">Reemplazar en línea actual</p>
+                        <span class="command-mode">Comando</span>
+                    </div>
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">:g/palabra/d</code>
+                            <button class="copy-btn small" data-copy=":g/palabra/d">Copiar</button>
+                        </div>
+                        <p class="command-desc">Eliminar líneas con "palabra"</p>
+                        <span class="command-mode">Comando</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comandos de Ventanas -->
+            <div class="commands-category">
+                <h3>&#128450; Ventanas</h3>
+                <div class="commands-grid">
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">:vsplit</code>
+                            <button class="copy-btn small" data-copy=":vsplit">Copiar</button>
+                        </div>
+                        <p class="command-desc">Dividir verticalmente</p>
+                        <span class="command-mode">Comando</span>
+                    </div>
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">:split</code>
+                            <button class="copy-btn small" data-copy=":split">Copiar</button>
+                        </div>
+                        <p class="command-desc">Dividir horizontalmente</p>
+                        <span class="command-mode">Comando</span>
+                    </div>
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">Ctrl + w + h/j/k/l</code>
+                            <button class="copy-btn small" data-copy="Ctrl + w + h/j/k/l">Copiar</button>
+                        </div>
+                        <p class="command-desc">Mover entre ventanas</p>
+                        <span class="command-mode">Normal</span>
+                    </div>
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">:q / :qa</code>
+                            <button class="copy-btn small" data-copy=":q / :qa">Copiar</button>
+                        </div>
+                        <p class="command-desc">Cerrar: ventana / todas</p>
+                        <span class="command-mode">Comando</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comandos LazyVim/NvChad -->
+            <div class="commands-category">
+                <h3>&#128640; LazyVim / NvChad</h3>
+                <div class="commands-grid">
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">Space + ff</code>
+                            <button class="copy-btn small" data-copy="Space + ff">Copiar</button>
+                        </div>
+                        <p class="command-desc">Telescope: buscar archivos</p>
+                        <span class="command-mode">LazyVim/NvChad</span>
+                    </div>
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">Space + fg</code>
+                            <button class="copy-btn small" data-copy="Space + fg">Copiar</button>
+                        </div>
+                        <p class="command-desc">Telescope: grep en archivos</p>
+                        <span class="command-mode">LazyVim/NvChad</span>
+                    </div>
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">Space + fh</code>
+                            <button class="copy-btn small" data-copy="Space + fh">Copiar</button>
+                        </div>
+                        <p class="command-desc">Telescope: buscar help</p>
+                        <span class="command-mode">LazyVim/NvChad</span>
+                    </div>
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">Ctrl + n</code>
+                            <button class="copy-btn small" data-copy="Ctrl + n">Copiar</button>
+                        </div>
+                        <p class="command-desc">Abrir NvimTree (explorador)</p>
+                        <span class="command-mode">NvChad</span>
+                    </div>
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">Space + th</code>
+                            <button class="copy-btn small" data-copy="Space + th">Copiar</button>
+                        </div>
+                        <p class="command-desc">Cambiar tema (NvChad)</p>
+                        <span class="command-mode">NvChad</span>
+                    </div>
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">Space + cc</code>
+                            <button class="copy-btn small" data-copy="Space + cc">Copiar</button>
+                        </div>
+                        <p class="command-desc">Comentar línea (gc)</p>
+                        <span class="command-mode">LazyVim</span>
+                    </div>
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">:Mason</code>
+                            <button class="copy-btn small" data-copy=":Mason">Copiar</button>
+                        </div>
+                        <p class="command-desc">Instalar LSP, linters, formatters</p>
+                        <span class="command-mode">Comando</span>
+                    </div>
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">:Lazy</code>
+                            <button class="copy-btn small" data-copy=":Lazy">Copiar</button>
+                        </div>
+                        <p class="command-desc">Abrir gestor de plugins</p>
+                        <span class="command-mode">Comando</span>
+                    </div>
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">:Lazy sync</code>
+                            <button class="copy-btn small" data-copy="Lazy sync">Copiar</button>
+                        </div>
+                        <p class="command-desc">Actualizar todos los plugins</p>
+                        <span class="command-mode">Comando</span>
+                    </div>
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">gd</code>
+                            <button class="copy-btn small" data-copy="gd">Copiar</button>
+                        </div>
+                        <p class="command-desc">Go to definition (LSP)</p>
+                        <span class="command-mode">Normal</span>
+                    </div>
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">K</code>
+                            <button class="copy-btn small" data-copy="K">Copiar</button>
+                        </div>
+                        <p class="command-desc">Ver documentación (LSP hover)</p>
+                        <span class="command-mode">Normal</span>
+                    </div>
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">Space + a</code>
+                            <button class="copy-btn small" data-copy="Space + a">Copiar</button>
+                        </div>
+                        <p class="command-desc">Seleccionar todo (NvChad)</p>
+                        <span class="command-mode">Normal</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comandos de Terminal en Neovim -->
+            <div class="commands-category">
+                <h3>&#128187; Terminal Integrado</h3>
+                <div class="commands-grid">
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">:terminal</code>
+                            <button class="copy-btn small" data-copy=":terminal">Copiar</button>
+                        </div>
+                        <p class="command-desc">Abrir terminal dentro de Neovim</p>
+                        <span class="command-mode">Comando</span>
+                    </div>
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">Ctrl + \ + n</code>
+                            <button class="copy-btn small" data-copy="Ctrl + \ + n">Copiar</button>
+                        </div>
+                        <p class="command-desc">Salir de terminal a Normal</p>
+                        <span class="command-mode">Terminal</span>
+                    </div>
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">:!comando</code>
+                            <button class="copy-btn small" data-copy=":!comando">Copiar</button>
+                        </div>
+                        <p class="command-desc">Ejecutar comando shell</p>
+                        <span class="command-mode">Comando</span>
+                    </div>
+                    <div class="command-card">
+                        <div class="command-header">
+                            <code class="command">:!sh %</code>
+                            <button class="copy-btn small" data-copy=":!sh %">Copiar</button>
+                        </div>
+                        <p class="command-desc">Ejecutar script actual</p>
+                        <span class="command-mode">Comando</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">&#10067; FAQ</span>
+                <h2 class="section-title">Preguntas Frecuentes</h2>
+            </div>
+
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>¿Neovim es lo mismo que Vim?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>No, Neovim es un fork de Vim creado en 2014 con el objetivo de mejorar la extensibilidad y mantener el proyecto activo. Neovim usa Lua para configuración (más moderno que VimScript), tiene API REST mejorada, y soporte nativo de LSP.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>¿Cuál es mejor para Termux: LazyVim o NvChad?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Para Termux, <strong>NvChad</strong> es ligeramente推荐的 (recomendado) porque:</p>
+                        <ul>
+                            <li>Es más ligero (~0.02s startup)</li>
+                            <li>Tiene 68 temas incluidos (no necesitas descargar más)</li>
+                            <li>La configuración es más simple</li>
+                            <li>Funciona muy bien en dispositivos con recursos limitados</li>
+                        </ul>
+                        <p>LazyVim es excelente si necesitas más flexibilidad y ya tienes experiencia.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>¿Puedo usar Neovim en Termux sin root?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>¡Sí! Termux funciona sin root y Neovim también. No necesitas permisos de superusuario para usar ninguno de estos editores. Es perfecto para dispositivos Android no rooteados.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>¿Cómo actualizo los plugins en LazyVim/NvChad?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Ejecuta en Neovim:</p>
+                        <div class="code-block inline">
+                            <pre><code>:Lazy sync</code></pre>
+                        </div>
+                        <p>Esto actualiza todos los plugins a su última versión. En NvChad también puedes usar:</p>
+                        <div class="code-block inline">
+                            <pre><code>:NvChadUpdate</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>¿Neovim funciona bien en dispositivos Android antiguos?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Depende del dispositivo. En general:</p>
+                        <ul>
+                            <li><strong>Dispositivos recientes (2019+):</strong> Funciona excelentemente</li>
+                            <li><strong>Dispositivos medianos (2017-2019):</strong> Funciona bien con NvChad (más ligero)</li>
+                            <li><strong>Dispositivos antiguos:</strong> Puede ser lento. Considera usar Neovim base sin plugins pesados</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>¿Puedo usar Neovim para desarrollo profesional desde Android?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>¡Sí! Muchos desarrolladores usan Termux + Neovim para:</p>
+                        <ul>
+                            <li>Editar código en movimiento</li>
+                            <li>Revisiones de código</li>
+                            <li>Proyectos pequeños/medios</li>
+                            <li>Aprendizaje y práctica</li>
+                        </ul>
+                        <p>Para debugging intensivo o proyectos muy grandes, una PC sigue siendo mejor opción, pero para editar código es más que suficiente.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>¿Cómo instalo servidores de lenguaje (LSP) en Termux?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Tienes varias opciones:</p>
+                        <ol>
+                            <li><strong>Mason (recomendado):</strong> <code>:Mason</code> en Neovim</li>
+                            <li><strong>npm global:</strong> <code>npm install -g typescript-language-server</code></li>
+                            <li><strong>pkg:</strong> Algunos lenguajes están disponibles en repos de Termux</li>
+                        </ol>
+                        <p class="info-box info-tip">Nota: En Termux, algunos lenguajes pueden tener limitaciones. Consulta la compatibilidad antes de instalar.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>¿Neovim puede ejecutar código desde el editor?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>¡Sí! Puedes ejecutar código de varias formas:</p>
+                        <ul>
+                            <li><strong>Terminal integrado:</strong> <code>:terminal python archivo.py</code></li>
+                            <li><strong>Comando shell:</strong> <code>:!python %</code></li>
+                            <li><strong>Plugins de ejecución:</strong> como neovim-remote ovim.nvim</li>
+                        </ul>
+                        <p>En Termux, el terminal integrado funciona perfectamente.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">&#60;/&#62;</span> NV-Code
+                    <p>Editores modales para desarrollo en Android</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Recursos</h4>
+                    <a href="https://github.com/neovim/neovim" target="_blank">Neovim GitHub</a>
+                    <a href="https://lazyvim.org" target="_blank">LazyVim</a>
+                    <a href="https://nvchad.com" target="_blank">NvChad</a>
+                    <a href="https://github.com/termux/termux.github.io" target="_blank">Termux</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Comunidad</h4>
+                    <a href="https://discord.gg/neovim" target="_blank">Neovim Discord</a>
+                    <a href="https://www.reddit.com/r/neovim/" target="_blank">r/neovim</a>
+                    <a href="https://t.me/termux" target="_blank">Termux Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&#169; 2024 NV-Code. Hecho con &#128154; para la comunidad de desarrolladores Android.</p>
+                <p class="footer-note">Este sitio es informativo. Neovim, LazyVim, NvChad y Termux son proyectos independientes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to top button -->
+    <button class="scroll-top" id="scroll-top" aria-label="Volver arriba">
+        &#8593;
+    </button>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
