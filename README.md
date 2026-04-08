@@ -2,6 +2,10 @@
 
 Página web informativa sobre Neovim, LazyVim y NvChad para desarrollo en Termux Android.
 
+## Visita el Sitio
+
+https://deartdev.github.io/nvim_lazyvim/
+
 ## Descripción
 
 Landing page educativa que guía a usuarios de Termux Android en la elección y configuración de editores modales (Neovim y sus distribuciones). Incluye comparaciones, recomendaciones por tipo de desarrollo, guías de instalación y referencia de comandos.
